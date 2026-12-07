@@ -69,7 +69,7 @@ The target is IQ Assistant (`com.cisco.iq.assistant`) on the local Tilt environm
 3. Record the supporting agents that start in the stream. Ignore other tools.
 4. To reduce false empty results, run every question that still has five empty runs again. Repeat that all-none check three times. If a later invoke starts a supporting agent, replace that question with five new runs.
 
-The five-run labels are in `tmp/sr-silver-routing-5x.csv`. Trigger rates for questions that started at least one supporting agent are in `tmp/sr-silver-agent-prob-5x.csv`.
+The five-run labels are in `raw.csv`.
 
 ### 2.3 Results
 
@@ -105,7 +105,7 @@ A question is in this table when the five runs use exactly one supporting agent 
 
 #### 2.3.2 Exclusive score of each agent
 
-Counts are runs, not questions. Source: `tmp/sr-silver-agent-exclusivity.csv`.
+Counts are runs, not questions.
 
 | Agent | Runs present | Exclusive runs | Exclusive score |
 | --- | ---: | ---: | ---: |
@@ -123,24 +123,11 @@ Counts are runs, not questions. Source: `tmp/sr-silver-agent-exclusivity.csv`.
 
 #### 2.3.3 Jaccard scores
 
-The matrix uses the 228 questions that started at least one supporting agent. It excludes the 222 questions with five empty runs (and three questions that started only `other:*` tools). Source: `tmp/sr-silver-agent-jaccard.csv`.
+The matrix uses the 228 questions that started at least one supporting agent. It excludes the 222 questions with five empty runs (and three questions that started only `other:*` tools).
 
-$J(a,b) = J(b,a)$, so the table shows the lower triangle only. Color scale for off-diagonal cells: light = 0, dark = the maximum pair score (0.162). The diagonal is 1 by definition.
+$J(a,b) = J(b,a)$, so the figure shows the lower triangle only. Color scale for off-diagonal cells: light = 0, dark = the maximum pair score (0.162). The diagonal is 1 by definition.
 
-<table>
-<thead><tr><th></th><th>assets</th><th>cert</th><th>configbp</th><th>docs</th><th>bugs</th><th>quantum</th><th>advisories</th><th>hardening</th><th>sw-conf</th></tr></thead>
-<tbody>
-<tr><th>assets</th><td style="background:#374151;color:#fff;font-weight:500;text-align:center;padding:6px 8px;">1.000</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><th>cert</th><td style="background:#f4f4f5;color:#6b7280;text-align:center;padding:6px 8px;">0.000</td><td style="background:#374151;color:#fff;font-weight:500;text-align:center;padding:6px 8px;">1.000</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><th>configbp</th><td style="background:#fcd3a7;color:#1f2937;text-align:center;padding:6px 8px;">0.004</td><td style="background:#ebb88d;color:#1f2937;text-align:center;padding:6px 8px;">0.031</td><td style="background:#374151;color:#fff;font-weight:500;text-align:center;padding:6px 8px;">1.000</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><th>docs</th><td style="background:#f4f4f5;color:#6b7280;text-align:center;padding:6px 8px;">0.000</td><td style="background:#f4f4f5;color:#6b7280;text-align:center;padding:6px 8px;">0.000</td><td style="background:#f4f4f5;color:#6b7280;text-align:center;padding:6px 8px;">0.000</td><td style="background:#374151;color:#fff;font-weight:500;text-align:center;padding:6px 8px;">1.000</td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><th>bugs</th><td style="background:#fad0a4;color:#1f2937;text-align:center;padding:6px 8px;">0.007</td><td style="background:#e9b58a;color:#1f2937;text-align:center;padding:6px 8px;">0.034</td><td style="background:#e2aa80;color:#1f2937;text-align:center;padding:6px 8px;">0.045</td><td style="background:#f4f4f5;color:#6b7280;text-align:center;padding:6px 8px;">0.000</td><td style="background:#374151;color:#fff;font-weight:500;text-align:center;padding:6px 8px;">1.000</td><td></td><td></td><td></td><td></td></tr>
-<tr><th>quantum</th><td style="background:#f4f4f5;color:#6b7280;text-align:center;padding:6px 8px;">0.000</td><td style="background:#f4f4f5;color:#6b7280;text-align:center;padding:6px 8px;">0.000</td><td style="background:#f4f4f5;color:#6b7280;text-align:center;padding:6px 8px;">0.000</td><td style="background:#f4f4f5;color:#6b7280;text-align:center;padding:6px 8px;">0.000</td><td style="background:#f4f4f5;color:#6b7280;text-align:center;padding:6px 8px;">0.000</td><td style="background:#374151;color:#fff;font-weight:500;text-align:center;padding:6px 8px;">1.000</td><td></td><td></td><td></td></tr>
-<tr><th>advisories</th><td style="background:#bf704a;color:#ffffff;text-align:center;padding:6px 8px;">0.102</td><td style="background:#f0c195;color:#1f2937;text-align:center;padding:6px 8px;">0.022</td><td style="background:#db9e75;color:#1f2937;text-align:center;padding:6px 8px;">0.057</td><td style="background:#f4f4f5;color:#6b7280;text-align:center;padding:6px 8px;">0.000</td><td style="background:#c77e57;color:#1f2937;text-align:center;padding:6px 8px;">0.089</td><td style="background:#f4f4f5;color:#6b7280;text-align:center;padding:6px 8px;">0.000</td><td style="background:#374151;color:#fff;font-weight:500;text-align:center;padding:6px 8px;">1.000</td><td></td><td></td></tr>
-<tr><th>hardening</th><td style="background:#fdd5a8;color:#1f2937;text-align:center;padding:6px 8px;">0.002</td><td style="background:#d89a71;color:#1f2937;text-align:center;padding:6px 8px;">0.061</td><td style="background:#b15935;color:#ffffff;text-align:center;padding:6px 8px;">0.125</td><td style="background:#f4f4f5;color:#6b7280;text-align:center;padding:6px 8px;">0.000</td><td style="background:#cf8a62;color:#1f2937;text-align:center;padding:6px 8px;">0.077</td><td style="background:#f4f4f5;color:#6b7280;text-align:center;padding:6px 8px;">0.000</td><td style="background:#d08c64;color:#1f2937;text-align:center;padding:6px 8px;">0.074</td><td style="background:#374151;color:#fff;font-weight:500;text-align:center;padding:6px 8px;">1.000</td><td></td></tr>
-<tr><th>sw-conf</th><td style="background:#f6ca9e;color:#1f2937;text-align:center;padding:6px 8px;">0.013</td><td style="background:#dda278;color:#1f2937;text-align:center;padding:6px 8px;">0.053</td><td style="background:#ebb88d;color:#1f2937;text-align:center;padding:6px 8px;">0.031</td><td style="background:#fad0a3;color:#1f2937;text-align:center;padding:6px 8px;">0.007</td><td style="background:#9a3412;color:#ffffff;text-align:center;padding:6px 8px;">0.162</td><td style="background:#f4f4f5;color:#6b7280;text-align:center;padding:6px 8px;">0.000</td><td style="background:#db9f75;color:#1f2937;text-align:center;padding:6px 8px;">0.056</td><td style="background:#c1744e;color:#ffffff;text-align:center;padding:6px 8px;">0.099</td><td style="background:#374151;color:#fff;font-weight:500;text-align:center;padding:6px 8px;">1.000</td></tr>
-</tbody>
-</table>
+![Jaccard heatmap](jaccard-heatmap.svg)
 
 Highest off-diagonal pairs:
 
