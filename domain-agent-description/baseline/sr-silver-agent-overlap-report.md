@@ -16,13 +16,11 @@ Supporting agents in this study:
 
 ## 1. Metric definitions
 
-A **run** is one invoke of one question. Each question has five runs. For a run, `S` is the set of supporting agents that start in that run. `other:*` tools are not in `S`. An empty set means that run did not start a supporting agent.
+A **run** is one invoke of one question. Each question has five runs. For a run, $S$ is the set of supporting agents that start in that run. `other:*` tools are not in $S$. An empty set means that run did not start a supporting agent.
 
-For question `q` and agent `a`, the **trigger rate** `p_qa` is:
+For question $q$ and agent $a$, the **trigger rate** is
 
-```
-p_qa = (number of runs of q where a starts) / 5
-```
+$$p_{qa} = \frac{\text{number of runs of } q \text{ where } a \text{ starts}}{5}$$
 
 The value is one of 0, 0.2, 0.4, 0.6, 0.8, or 1.0. If one run starts two supporting agents, that run counts for both agents.
 
@@ -33,28 +31,24 @@ This report uses two metrics:
 
 ### 1.1 Exclusive score
 
-The exclusive score of agent `a` is the share of that agent's runs in which it is the only supporting agent:
+The exclusive score of agent $a$ is the share of that agent's runs in which it is the only supporting agent:
 
-```
-Exclusive(a) = N_only(a) / N_present(a)
-```
+$$\mathrm{Exclusive}(a) = \frac{N_{\mathrm{only}}(a)}{N_{\mathrm{present}}(a)}$$
 
-- `N_present(a)` is the number of runs, across all questions, where `a` starts.
-- `N_only(a)` is the number of those runs where `a` is the only supporting agent.
+- **N_present(a)** is the number of runs, across all questions, where $a$ starts.
+- **N_only(a)** is the number of those runs where $a$ is the only supporting agent.
 
-If `a` is present in 10 runs and is the only supporting agent in 5 of them, `Exclusive(a) = 0.5`. A run that also starts another supporting agent is not exclusive for either agent.
+If $a$ is present in 10 runs and is the only supporting agent in 5 of them, $\mathrm{Exclusive}(a) = 0.5$. A run that also starts another supporting agent is not exclusive for either agent.
 
 ### 1.2 Jaccard score
 
-The Jaccard score of agents `a` and `b` uses the trigger-rate matrix. That matrix **excludes every question with five empty runs**. It keeps the 228 questions that started at least one supporting agent. For each remaining question `q`:
+The Jaccard score of agents $a$ and $b$ uses the trigger-rate matrix. That matrix **excludes every question with five empty runs**. It keeps the 228 questions that started at least one supporting agent. For each remaining question $q$:
 
-```
-J(a, b) = sum_q min(p_qa, p_qb) / sum_q max(p_qa, p_qb)
-```
+$$J(a,b) = \frac{\sum_q \min(p_{qa}, p_{qb})}{\sum_q \max(p_{qa}, p_{qb})}$$
 
-`J(a, a) = 1`. `J(a, b) = 0` when the two agents never appear on the same question. A larger value means the two agents tend to be used for the same questions at similar rates.
+$J(a,a) = 1$. $J(a,b) = 0$ when the two agents never appear on the same question. A larger value means the two agents tend to be used for the same questions at similar rates.
 
-This score is a question-level fuzzy Jaccard. It is not the share of runs that contain both agents in the same invoke. A five-empty question has `p_qa = p_qb = 0`, so it would add 0 to both sums. Excluding those rows does not change `J(a, b)`.
+This score is a question-level fuzzy Jaccard. It is not the share of runs that contain both agents in the same invoke. A five-empty question has $p_{qa} = p_{qb} = 0$, so it would add 0 to both sums. Excluding those rows does not change $J(a,b)$.
 
 ## 2. Baseline calculation
 
@@ -131,7 +125,7 @@ Counts are runs, not questions. Source: `tmp/sr-silver-agent-exclusivity.csv`.
 
 The matrix uses the 228 questions that started at least one supporting agent. It excludes the 222 questions with five empty runs (and three questions that started only `other:*` tools). Source: `tmp/sr-silver-agent-jaccard.csv`.
 
-`J(a, b) = J(b, a)`, so the table shows the lower triangle only. Color scale for off-diagonal cells: light = 0, dark = the maximum pair score (0.162). The diagonal is 1 by definition.
+$J(a,b) = J(b,a)$, so the table shows the lower triangle only. Color scale for off-diagonal cells: light = 0, dark = the maximum pair score (0.162). The diagonal is 1 by definition.
 
 <table>
 <thead><tr><th></th><th>assets</th><th>cert</th><th>configbp</th><th>docs</th><th>bugs</th><th>quantum</th><th>advisories</th><th>hardening</th><th>sw-conf</th></tr></thead>
